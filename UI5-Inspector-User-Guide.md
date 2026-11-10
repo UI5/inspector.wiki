@@ -1,55 +1,43 @@
 UI5 Inspector
 =============
-The UI5 Inspector is an open source Chrome DevTools extension that helps app developers to inspect, analyze, and support OpenUI5-based apps. It is supported for apps based on OpenUI5 version 1.28 and higher.
-
-Check out the <a href="https://www.youtube.com/watch?v=ONgAWTKMzYc&feature=youtu.be" target="_blank">UI5 Inspector Promo Video</a> for a quick overview of the most common use cases.
+The UI5 Inspector is an open source browser developer-tools extension that helps app developers inspect, debug, and analyze web apps built with OpenUI5, SAPUI5, or UI5 Web Components. It runs on Chromium-based browsers (Chrome and Edge).
 
 Key features:
--   Inspect OpenUI5 controls and review their properties, bindings, and data model
+-   Inspect UI5 controls and web components and review their properties, bindings, slots, and events
 -   Modify control properties on the fly and see how this affects rendering and behavior
--   Find relevant framework information for your OpenUI5 app
+-   Find relevant framework and runtime information for your UI5 app
+-   Monitor OData requests, browse the elements registry, and ask an on-device AI assistant about any element
 
 How to get it?
 --------------
-You can download the UI5 Inspector as a standard extension from the <a href="https://chrome.google.com/webstore/detail/ui5-inspector/bebecogbafbighhaildooiibipcnbngo?hl=en" target="_blank">Chrome Web Store</a>.
+You can install the UI5 Inspector as a standard extension from the <a href="https://chromewebstore.google.com/detail/ui5-inspector/bebecogbafbighhaildooiibipcnbngo" target="_blank">Chrome Web Store</a> or the <a href="https://microsoftedge.microsoft.com/addons/detail/ui5-inspector/bigfdfbdkhalccmnioefkkpogegbgibo" target="_blank">Microsoft Edge Add-ons store</a>.
 
 Features
 --------
-Once installed, the UI5 Inspector is available in Chrome DevTools (by choosing F12). It becomes active when an OpenUI5 app is loaded.
+Once installed, the UI5 Inspector adds a **UI5** panel to your browser's DevTools (by choosing F12). It becomes active on pages that run UI5. Open your app, press F12, and choose the **UI5** tab.
 
-##### Browser Action
-
-Clicking the browser action icon in the address bar provides you with:
--   Information on the used OpenUI5 version
--   Links to the *What's New in OpenUI5* section and the OpenUI5 documentation
--   Link to the OpenUI5 website
-
-**Note:** Your version of OpenUI5 may be older than the latest and the features described in the documentation may not be available for you.
-
-![](https://raw.githubusercontent.com/SAP/ui5-inspector/gh-pages/wiki/img/01_o.png)
 ##### Control Inspector
 
-This tab shows the structure and nesting of the OpenUI5 controls. You can search and filter for specific controls. You have the options to show/hide the control's namespace and attributes in the tree.
+This tab shows the structure and nesting of the UI5 controls and web components. You can search and filter for specific controls and show or hide the control's namespace and attributes in the tree.
 
-Hovering over a specific branch of the tree highlights the corresponding control in the app.
+Hovering over a specific branch of the tree highlights the corresponding element in the app. Additionally, you can right click on any element in the app and select *Inspect UI5 element*. This automatically selects it in the tree so you can review it directly.
 
-Additionally, you can right click on any OpenUI5 control from the app and select *Inspect UI5 control*. This automatically selects the control in the tree and you can review its properties directly.
+You can view and edit the set and inherited properties of the selected element, and inspect its bindings, aggregations, slots, and declared events. Property changes are validated against the framework and rendered on the fly.
 
-![](https://raw.githubusercontent.com/SAP/ui5-inspector/gh-pages/wiki/img/02_o.png)
-![](https://raw.githubusercontent.com/SAP/ui5-inspector/gh-pages/wiki/img/03_o.png)
-
-##### Properties
-
-In this tab, you can see the properties that have been set for the selected control. Additionally, the inherited properties are also listed.
-
-You can change the values of the properties. The changes will be validated against the framework and rendered on the fly.
-
-**Note:** Errors from incorrectly set values are displayed in the Chrome browser's console.
-
-##### Bindings
-
-In this tab, you can see the bindings for a specific control. The number of bindings is displayed in parentheses in the tab title. The model property holds a link to the corresponding binding file. Clicking on the link opens the *Model* section.
+**Note:** Errors from incorrectly set values are displayed in the browser's console.
 
 ##### Application Information
 
-In this tab, you can see overall information for your app – for example, the exact OpenUI5 version you are running, the version of your browser, and the app URL. The information on the loaded libraries and modules is collapsed by default.
+In this tab, you can see overall information for your app – for example, the exact framework version you are running, the version of your browser, and the app URL. The loaded libraries are listed as well; the full list of libraries and the loaded modules are collapsed by default. For UI5 Web Components apps, you also see the detected runtimes, OpenUI5 interop status, and the registered component tags in use on the page.
+
+##### OData Requests
+
+In this tab, you can monitor your app's OData calls directly in the DevTools panel. Sort requests by name, method, or status, and inspect the response body with syntax highlighting.
+
+##### Elements Registry
+
+In this tab, you can browse every registered UI5 control in the app – including ones not currently rendered on screen. Search and filter by control type or ID, hover to highlight the control on the page, and drill into the XML view and controller bound to each view.
+
+##### AI Assistant
+
+In this tab, you can ask plain-language questions about the selected control or web component. The assistant automatically sees its properties, bindings, events, and slots – plus console errors from the inspected page – so there is no copy-pasting. It is powered by Chrome's built-in on-device AI (Gemini Nano): no API key, no external service, and no data leaves your device.
